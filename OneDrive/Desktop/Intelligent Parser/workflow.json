@@ -1,0 +1,330 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Get the client name from direct field 'Name'\nconst clientName = $json[\"Name\"] || null;\n\n// Hardcoded list of clients and their email IDs (case-insensitive matching supported)\nconst clients = [\n  { name: \"Pristine Pro\", email: \"pristine@example.com\" },\n  { name: \"XYZ Corp\", email: \"xyz@example.com\" },\n  { name: \"ABC Ltd\", email: \"abc@example.com\" },\n  { name: \"aditya\", email: \"adityapandey632@gmail.com\" },\n  { name: \"rupesh\", email: \"rupeshambavne@gmail.com\"},\n  { name: \"rahul\", email: \"rahulsharma@gmail.com\"},\n];\n\n// Safely normalize for matching\nconst normalizedClientName = (clientName || \"\").trim().toLowerCase();\n\n// Find matching client\nconst client = clients.find(c => c.name.toLowerCase() === normalizedClientName);\n\n// If client found use it, else fallback values\nconst email = client ? client.email : \"default@example.com\";\nconst finalClientName = client ? client.name : \"Unknown Client\";\n\n// Debug logs\nconsole.log(\"Received Client Name:\", clientName);\nconsole.log(\"Normalized Client Name:\", normalizedClientName);\nconsole.log(\"Matched Email:\", email);\n\n// Return clearly\nreturn [{\n  json: {\n    client_name: finalClientName,\n    client_email_id: email\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        -180
+      ],
+      "id": "575cd148-f433-4180-8aad-33935949b9d5",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{$json[\"sheetDocId\"]}}\n",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{$json[\"sheetTab\"]}}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "client_name",
+              "displayName": "client_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email_context",
+              "displayName": "email_context",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "parsing_mode",
+              "displayName": "parsing_mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "invoice_number",
+              "displayName": "invoice_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "payment_date",
+              "displayName": "payment_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "amount_due",
+              "displayName": "amount_due",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "check_in_date",
+              "displayName": "check_in_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sheetDocId",
+              "displayName": "sheetDocId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sheetTab",
+              "displayName": "sheetTab",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1460,
+        0
+      ],
+      "id": "51036580-857b-46ea-a595-cebce0db4e6d",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MrtJiTsunRwwlnL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Client Name",
+        "formDescription": "Enter the Client name ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Enter name "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c3a7d2ed-db85-47de-afca-a4dcbd8aac32",
+      "name": "On form submission",
+      "webhookId": "f72bcaa5-63ab-43cc-ae01-a06226135c2c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/v1/parser/fetch-parse",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "=\n{{ $json.client_email_id }}"
+            },
+            {
+              "name": "client_name",
+              "value": "={{ $json.client_name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        820,
+        -100
+      ],
+      "id": "24ec2234-2244-4a79-8082-76bc5df88dec",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const flattenCustom = (obj, parent = '', res = {}) => {\n  for (let key in obj) {\n    // Build the key\n    const propKey = key;\n    if (typeof obj[key] === 'object' && obj[key] !== null) {\n      flattenCustom(obj[key], propKey, res);\n    } else {\n      // Smart rename if inside known sections\n      let cleanKey = propKey;\n      if (parent === 'request_details') {\n        // Optional custom renaming if needed\n        if (key === 'client_name_requested') cleanKey = 'client_name';\n        else if (key === 'filename_email_context') cleanKey = 'email_context';\n        else cleanKey = key;\n      } else if (parent === 'parsed_output') {\n        cleanKey = key;\n      }\n\n      res[cleanKey] = obj[key];\n    }\n  }\n  return res;\n};\n\nreturn items.map(item => {\n  const flat = flattenCustom(item.json);\n  return { json: flat };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        -240
+      ],
+      "id": "a44cc11b-44e9-4ede-a1d2-cd032498d4fb",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Map client names to their Sheet Doc IDs & Sheet Tabs (optional if using multiple tabs inside same doc)\nconst sheetIdMap = {\n  \"pristine pro\": { docId: \"1ur-u7bd7zyDmDjb7IaDT0DPJb9gcmK-TP8KWKaSxcwI\", sheetTab: \"Sheet1\" },\n  \"aditya\": { docId: \"1DTGvF1f2F1oRhz39Vl1rlbTswdrHXETREwvdSUm3SB0\", sheetTab: \"Sheet1\" },\n  \"rupesh\": { docId: \"1zpkIfT22L3cqxLocTfO0Lui_YlbjrvDJ18VDmJkrh1o\", sheetTab: \"Sheet1\" },\n  \"rahul\": { docId: \"1ESFeiuHYHZx1g3CY_mKGYg8Ti3xnXn462eRl-WioDhI\", sheetTab: \"Sheet1\" },\n  \"default\": { docId: \"1ur-u7bd7zyDmDjb7IaDT0DPJb9gcmK-TP8KWKaSxcwI\", sheetTab: \"Sheet1\" }\n};\n\nreturn items.map(item => {\n  const rawClientName = item.json[\"client_name\"];\n  const normalizedClientName = (rawClientName || \"default\").trim().toLowerCase();\n\n  const sheetConfig = sheetIdMap[normalizedClientName] || sheetIdMap[\"default\"];\n\n  item.json.sheetDocId = sheetConfig.docId;\n  item.json.sheetTab = sheetConfig.sheetTab;\n\n  console.log(\"Client:\", normalizedClientName);\n  console.log(\"Doc ID:\", sheetConfig.docId);\n  console.log(\"Sheet Tab:\", sheetConfig.sheetTab);\n\n  return item;\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        20
+      ],
+      "id": "9225f6dd-127f-4d2f-9154-dbed630ab013",
+      "name": "Code2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        []
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ebac4ae4-60ab-4ead-98d3-ea555c562fe3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e9f5894c145bddea3b6d19fd4bc7664d2ce2cc430ddf6d249223b1e2b4d6dc52"
+  },
+  "id": "6UFV4SVgJOQG43Dx",
+  "tags": []
+}

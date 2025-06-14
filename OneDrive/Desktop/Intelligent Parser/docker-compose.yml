@@ -1,0 +1,99 @@
+# # docker-compose.yml (place in INTELLIGENT-PARSER/ root directory)
+# # Removed obsolete 'version' tag
+
+# services:
+#   # Service 1: Your FastAPI Application
+#   fastapi-app:
+#     build:
+#       # Context is '.' (current directory) because Dockerfile is in the root
+#       context: .
+#       # Explicitly name the Dockerfile (usually not needed if named Dockerfile)
+#       dockerfile: Dockerfile
+#     container_name: fastapi_parser_app
+#     env_file:
+#       # Path to .env file RELATIVE TO THE CONTEXT (.)
+#       - ./backend/.env
+#     environment:
+#       # Use the service name 'ollama' for the URL
+#       - OLLAMA_BASE_URL=http://ollama:11434
+#       # Ensures logs appear immediately
+#       - PYTHONUNBUFFERED=1
+#     ports:
+#       # Map host port 8001 to container port 8000
+#       - "8001:8000"
+#     volumes:
+#       # Mount the backend directory from host to container for --reload
+#       # Host Path: ./backend (relative to docker-compose.yml)
+#       # Container Path: /app/backend (matches WORKDIR in Dockerfile)
+#       - ./backend:/app/backend
+#       # Optional: Mount a logs directory if your app writes logs outside /app/backend
+#       # - ./logs:/app/logs
+#     networks:
+#       - parser-net
+#     depends_on:
+#       - ollama
+
+#   # Service 2: Ollama Service (Definition remains the same)
+#   ollama:
+#     image: ollama/ollama
+#     container_name: ollama_service
+#     volumes:
+#       - ollama_data:/root/.ollama
+#     ports:
+#       - "11434:11434"
+#     deploy:
+#       # Uncomment GPU section if needed
+#       # resources:
+#       #   reservations:
+#       #     devices:
+#       #       - driver: nvidia
+#       #         count: all
+#       #         capabilities: [gpu]
+#     networks:
+#       - parser-net
+#     restart: unless-stopped
+
+# networks:
+#   parser-net:
+#     driver: bridge
+
+# volumes:
+#   ollama_data:
+#     # Use the volume created earlier
+#     external: true
+
+
+################################################################################
+
+version: '3.9'
+
+services:
+  fastapi-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi-app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - ollama
+    environment:
+      - PYTHONPATH=/app/backend
+    networks:
+      - app-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-container
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - app-network
+
+networks:
+  app-network:
+
+volumes:
+  ollama-data:
